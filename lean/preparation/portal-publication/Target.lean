@@ -5,11 +5,13 @@ def principalSpecializationHasseGraph (P : Type) [PartialOrder P] : SimpleGraph 
     (a < b ∧ ¬ ∃ c : P, a < c ∧ c < b) ∨
     (b < a ∧ ¬ ∃ c : P, b < c ∧ c < a)
   symm := by
+    constructor
     intro a b adjacent
     rcases adjacent with cover | cover
     · exact Or.inr cover
     · exact Or.inl cover
   loopless := by
+    constructor
     intro a adjacent
     rcases adjacent with cover | cover
     · exact (lt_irrefl a) cover.1
