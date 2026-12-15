@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton is admitted at n = 1. The positive-size condition excludes n = 0.",
+      "clause": "positive-size",
+      "conclusion": "The common size hypotheses precede the order-isomorphism conclusion at Target.lean line 34.",
+      "definitions": "Fintype.card is the cardinality of the finite carrier.",
+      "dependencies": "Mathlib PartialOrder, Fintype and natural-number order.",
+      "hypotheses": "The antecedents require 0 < n and require each cardinality to equal that same n.",
+      "nonvacuity": "There is an n-element chain at every positive n.",
+      "quantifiers": "Every positive integer n and both finite partial orders are universally quantified. The Lean binder supplies natural n and the two carrier types with their order and Fintype instances.",
+      "scope_and_credit": "README.md line 5 and Target.lean lines 26–29. Journal §5.3, Conjecture 5.2, printed p. 612 (PDF p. 19), paper.txt lines 1054–1055.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-vertex, zero-edge Hasse graph belongs to the tree class.",
+      "clause": "tree-hypotheses",
+      "conclusion": "These are the tree hypotheses for the implication to poset isomorphism.",
+      "definitions": "IsTree is applied to each simple graph formed by the order covers in both directions.",
+      "dependencies": "Mathlib SimpleGraph.IsTree and the adjacency at Target.lean lines 3–6.",
+      "hypotheses": "Both undirected Hasse graphs are trees.",
+      "nonvacuity": "The Hasse graph of an n-element chain is a path. The hypotheses also admit trees with several minimal elements.",
+      "quantifiers": "The hypothesis applies separately to each of the two size-n posets.",
+      "scope_and_credit": "README.md line 5 and Target.lean lines 30–31. Journal §1, printed p. 596 (PDF p. 3), paper.txt line 135. Journal §5.3, Conjecture 5.2, printed p. 612 (PDF p. 19), paper.txt lines 1054–1055.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the unique map contributes one unit at degree zero. A degree above n(n−1) receives zero maps.",
+      "clause": "strict-weight-enumerator",
+      "conclusion": "Every eligible map contributes one unit to the coefficient of its total weight.",
+      "definitions": "The weight is the sum of the values over all elements. Nat.card counts the subtype of maps satisfying StrictMono and this sum condition.",
+      "dependencies": "Fin n with its natural value projection, StrictMono, Finset.univ, Finset.sum and Nat.card. The function space and its subtype are finite.",
+      "hypotheses": "R is a finite partial order. The target applies the coefficient definition with palette size n and requires each carrier to have cardinality n.",
+      "nonvacuity": "A linear extension indexed from 0 through n−1 supplies a strict map.",
+      "quantifiers": "For either poset R, the sum ranges over every strictly order-preserving map into the n values 0 through n−1. The coefficient definition is indexed by an arbitrary natural degree.",
+      "scope_and_credit": "README.md lines 5–8 and Target.lean lines 20–23. Journal §2.2, Definition 2.3, printed p. 598 (PDF p. 5), paper.txt lines 278–281. Journal §2.2, strict partitions, printed p. 599 (PDF p. 6), paper.txt lines 320–325. Journal §2.2, Equation (3) and the strict-enumerator convention, printed p. 599 (PDF p. 6), paper.txt lines 332–341. Journal §5.3, specialization and coefficient interpretation, printed p. 612 (PDF p. 19), paper.txt lines 1031–1042.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Above the weight bound both coefficients are zero.",
+      "clause": "polynomial-equality",
+      "conclusion": "The coefficientwise condition retains the whole equality antecedent, including the constant coefficient.",
+      "definitions": "Polynomial coefficients are finite counts regarded as integers. Coefficient uniqueness and injectivity of the natural-to-integer inclusion make equality of all counts equivalent to equality in the integer polynomial ring.",
+      "dependencies": "The coefficient definition at Target.lean lines 20–23 and the coefficient criterion for polynomial equality.",
+      "hypotheses": "Equality of the entire order-n specializations is the antecedent.",
+      "nonvacuity": "Taking the same admissible poset twice satisfies the equality hypothesis.",
+      "quantifiers": "Lean tests every natural degree for the same n and the same pair P and Q.",
+      "scope_and_credit": "README.md line 9 and Target.lean lines 32–33. Journal §5.3, specialization and coefficient interpretation, printed p. 612 (PDF p. 19), paper.txt lines 1031–1042. Journal §5.3, Conjecture 5.2, printed p. 612 (PDF p. 19), paper.txt lines 1054–1055.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any two singleton partial orders admit an order isomorphism.",
+      "clause": "order-isomorphism",
+      "conclusion": "Equality implies that the two posets are isomorphic as posets.",
+      "definitions": "P ≃o Q is the type of bijections preserving and reflecting the order. Nonempty asserts that such an isomorphism exists.",
+      "dependencies": "Mathlib OrderIso, denoted ≃o, and Lean Nonempty.",
+      "hypotheses": "The size, tree and coefficient equality conditions at Target.lean lines 27–33 precede the conclusion.",
+      "nonvacuity": "The identity is an order isomorphism when the two partial orders coincide.",
+      "quantifiers": "For each P and Q satisfying the antecedents, there exists an order isomorphism.",
+      "scope_and_credit": "README.md line 9 and Target.lean line 34 give the equality-implies-isomorphism reading of distinguishes. Journal §5.3, Conjecture 5.2, printed p. 612 (PDF p. 19), paper.txt lines 1054–1055.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are no loops, and incomparable elements are never adjacent.",
+      "clause": "cover-relation",
+      "conclusion": "The graph is exactly the undirected graph of order covers. The constructor at line 8 creates the symmetry witness, whose proof swaps the adjacency alternatives. The constructor at line 14 creates the looplessness witness, whose proof uses strict irreflexivity in each alternative.",
+      "definitions": "A directed cover is a strict comparison with no strictly intermediate element. The disjunction of the two directions defines undirected adjacency.",
+      "dependencies": "Mathlib SimpleGraph and the strict relation on a PartialOrder.",
+      "hypotheses": "A PartialOrder instance supplies the strict comparison.",
+      "nonvacuity": "The elements of a two-element chain produce one undirected cover edge.",
+      "quantifiers": "For every pair of vertices, adjacency tests both directions. A possible intermediate element ranges over the full carrier.",
+      "scope_and_credit": "README.md line 17 and Target.lean lines 3–18. Journal §2.2, cover relation, printed p. 598 (PDF p. 5), paper.txt lines 287–288. Journal §1, printed p. 596 (PDF p. 3), paper.txt line 135.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a singleton the strict comparison condition holds automatically. Incomparable elements may have equal values.",
+      "clause": "strict-order-preservation",
+      "conclusion": "The maps counted are exactly the journal’s all-strict partitions whose labels survive specialization, after subtracting one from every label.",
+      "definitions": "If a < b in the source, then f a < f b in the natural order of Fin n.",
+      "dependencies": "Mathlib StrictMono and the order on Fin n.",
+      "hypotheses": "In a finite poset, strict increase along each cover yields strict increase along each comparison by transitivity along a chain of covers.",
+      "nonvacuity": "A linear extension furnishes a strict map into Fin n.",
+      "quantifiers": "StrictMono applies to every strictly comparable ordered pair in the source.",
+      "scope_and_credit": "README.md line 17 and Target.lean lines 22–23. Journal §2.2, Definition 2.3, printed p. 598 (PDF p. 5), paper.txt lines 278–281. Journal §2.2, strict partitions, printed p. 599 (PDF p. 6), paper.txt lines 320–325.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Label 1 contributes zero to the weight, and any label above n makes the original monomial vanish.",
+      "clause": "principal-specialization",
+      "conclusion": "The map between surviving labelings and the counted maps is bijective, with inverse obtained by adding one. The count is the coefficient at the specified degree.",
+      "definitions": "A term indexed by positive labels g survives precisely when all labels are at most n. The substitution gives exponent equal to the sum of g(r)−1. The zero-based map f(r) = g(r)−1 has exactly that weight.",
+      "dependencies": "The journal specialization and Equation (3) give the polynomial interpretation of the finite counts at Target.lean lines 20–23.",
+      "hypotheses": "The original enumerator uses the all-strict condition and the specialization order equals the poset size.",
+      "nonvacuity": "The strict partition given by a linear extension survives the substitution.",
+      "quantifiers": "The first n variables survive and every variable with larger index is set to zero. The equality hypothesis applies the general count definition at the common cardinality n.",
+      "scope_and_credit": "README.md line 17 and Target.lean lines 20–23. Journal §2.2, Equation (3) and the strict-enumerator convention, printed p. 599 (PDF p. 6), paper.txt lines 332–341. Journal §5.3, specialization and coefficient interpretation, printed p. 612 (PDF p. 19), paper.txt lines 1031–1042. Journal §5.3, Conjecture 5.2, printed p. 612 (PDF p. 19), paper.txt lines 1054–1055.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29030ceef6ac2750c2a250fb623f33394b99c7a09086760b57f88719a49399d1",
+  "repository": "lean4human/L4H-20261215-115830-7CC8-StrictPrincipalSpecializationDistinguishesTreePosets",
+  "reviewer_operation": "site-review-rbIC1SNdIkeKlh-I9Hd2ZEC3RDxH1jamHBqcLTZ8AfM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Journal §5.3, Conjecture 5.2, printed p. 612 (PDF p. 19), paper.txt lines 1054–1055. The journal statement fixes the exact size n and compares the strict partition enumerator at specialization order n on the class of tree posets. Journal §1, printed p. 596 (PDF p. 3), paper.txt line 135. Journal §2.2, cover relation, printed p. 598 (PDF p. 5), paper.txt lines 287–288. Journal §2.2, Definition 2.3, printed p. 598 (PDF p. 5), paper.txt lines 278–281. Journal §2.2, strict partitions, printed p. 599 (PDF p. 6), paper.txt lines 320–325. Journal §2.2, Equation (3) and the strict-enumerator convention, printed p. 599 (PDF p. 6), paper.txt lines 332–341. Journal §5.3, specialization and coefficient interpretation, printed p. 612 (PDF p. 19), paper.txt lines 1031–1042. The Hasse graph has an undirected edge exactly when one endpoint covers the other. Strict increase on covers is equivalent to strict increase on every strictly comparable pair in a finite poset, since each strict comparison factors into a chain of covers. In Equation (3) each map contributes the product of its variables, one factor per element. A label above n makes that term vanish. Each surviving positive label i contributes exponent i−1, and subtracting one gives exactly the zero-based Fin n map counted in Lean. Adding one recovers the journal partition. Summing the zero-based values gives the exponent. Each coefficient is the finite count at that degree. The natural-to-integer inclusion is injective, so equality at every natural degree is equivalent to equality in ℤ[q]. Reindexing along an order isomorphism preserves every count. Thus distinguishing isomorphism classes is exactly the implication from equality to Nonempty (P ≃o Q). The positive size, tree hypotheses, zero-based values, strictness, sum, polynomial equality and order-isomorphism conclusion are present in both the English and Simplified Chinese README statements. The authors report checking all such posets with at most ten elements. Journal §5.3, printed p. 612 (PDF p. 19), paper.txt line 1056. Removing the constructor lines at Target.lean lines 8 and 14 recovers OldTarget.lean byte for byte. These lines introduce the Hasse graph symmetry and looplessness relation witnesses. The staged Target SHA-256 matches the current frozen digest, and both frozen file URLs contain the current source revision.",
+  "source_digest": "4f7d2edd042c40f7bb3c8befedf7907d28b4539dd1c82fbb099fdb4316fe692d",
+  "target_id": "proposition"
+}
