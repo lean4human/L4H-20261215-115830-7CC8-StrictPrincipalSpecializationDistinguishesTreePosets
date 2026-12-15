@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-115830-7CC8-StrictPrincipalSpecializationDistinguishesTreePosets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6a050889ae9cf74bd9dd129d7d345f77b647c96eff9fe3631017371f8c76165a",
+      "source": {
+        "revision": "253a395d4de16d8cdca975f8e66b0753bbd563ec",
+        "path": "README.md",
+        "sha256": "6dcfd2a5725a3e69b6bd0e409c6773862376b08b89c2d348c4bcffa0a8991838",
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Section Five, subsection Three, Conjecture Five dot Two, on printed page 612.",
+        "prior_credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara proposed the conjecture and reported verifying it for all tree posets with at most ten elements."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, let $P$ and $Q$ be finite posets with exactly $n$ elements each whose undirected Hasse diagrams are trees. For each such poset $R$, write\n$$\nS_n(R;q)=\\sum_{\\substack{f:R\\to\\{0,\\ldots,n-1\\}\\\\ f\\ \\text{strictly order-preserving}}} q^{\\sum_{r\\in R} f(r)}.\n$$\nThe conjecture asserts that $S_n(P;q)=S_n(Q;q)$ in $\\mathbb{Z}[q]$ implies that $P$ and $Q$ are isomorphic as posets.",
+          "title": "Principal specialization of the strict poset partition enumerator distinguishes tree posets",
+          "value": "The conjecture asks whether a tree poset can be recovered up to order isomorphism from the number of strictly order-preserving maps of each total weight when the number of allowed values equals the size of the poset."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，设 $P$ 和 $Q$ 是各恰有 $n$ 个元素的有限偏序集，且二者的无向哈斯图都是树。对每个这样的偏序集 $R$，记\n$$\nS_n(R;q)=\\sum_{\\substack{f:R\\to\\{0,\\ldots,n-1\\}\\\\ f\\text{ 严格保序}}} q^{\\sum_{r\\in R} f(r)}.\n$$\n猜想断言，若 $S_n(P;q)=S_n(Q;q)$ 在 $\\mathbb{Z}[q]$ 中成立，则 $P$ 与 $Q$ 作为偏序集同构。",
+          "title": "严格偏序分拆枚举函数的主特化可区分树形偏序",
+          "value": "该猜想考察能否凭各个总权重下的严格保序映射计数确定树形偏序集的同构类型，其中可取值的个数等于偏序集的元素个数。"
+        }
+      }
+    }
+  }
 }
