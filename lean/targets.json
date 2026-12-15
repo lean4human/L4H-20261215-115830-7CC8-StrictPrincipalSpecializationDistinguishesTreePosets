@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6a050889ae9cf74bd9dd129d7d345f77b647c96eff9fe3631017371f8c76165a",
-      "source": {
-        "revision": "253a395d4de16d8cdca975f8e66b0753bbd563ec",
-        "path": "README.md",
-        "sha256": "6dcfd2a5725a3e69b6bd0e409c6773862376b08b89c2d348c4bcffa0a8991838",
-        "authors": [
-          "Jean-Christophe Aval",
-          "Karimatou Djenabou",
-          "Peter R. W. McNamara"
-        ],
-        "locator": "Section Five, subsection Three, Conjecture Five dot Two, on printed page 612.",
-        "prior_credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara proposed the conjecture and reported verifying it for all tree posets with at most ten elements."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 1$, let $P$ and $Q$ be finite posets with exactly $n$ elements each whose undirected Hasse diagrams are trees. For each such poset $R$, write\n$$\nS_n(R;q)=\\sum_{\\substack{f:R\\to\\{0,\\ldots,n-1\\}\\\\ f\\ \\text{strictly order-preserving}}} q^{\\sum_{r\\in R} f(r)}.\n$$\nThe conjecture asserts that $S_n(P;q)=S_n(Q;q)$ in $\\mathbb{Z}[q]$ implies that $P$ and $Q$ are isomorphic as posets.",
@@ -37,7 +23,45 @@
           "title": "严格偏序分拆枚举函数的主特化可区分树形偏序",
           "value": "该猜想考察能否凭各个总权重下的严格保序映射计数确定树形偏序集的同构类型，其中可取值的个数等于偏序集的元素个数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At n = 1 the unique map on the singleton has weight zero and gives polynomial 1. For general n, every weight is at most n(n−1).",
+        "correspondence": {
+          "conclusion": "The two partial orders are order-isomorphic, expressed as Nonempty (P ≃o Q) at Target.lean line 32.",
+          "correspondence": "Subtracting one from the positive labels of each surviving journal partition preserves strict order. Its specialized monomial has degree equal to the sum of these zero-based labels. Counting the finitely many maps at every natural degree gives precisely the coefficient criterion for polynomial equality.",
+          "definitions": "Journal §1, immediately before Conjecture 1.2, printed p. 596 (PDF p. 3), paper.txt lines 135. Journal §2.2, cover relation, printed p. 598 (PDF p. 5), paper.txt lines 286–288. Journal §2.2, Definition 2.3, printed p. 598 (PDF p. 5), paper.txt lines 278–281. Journal §2.2, all-strict partitions, printed p. 599 (PDF p. 6), paper.txt lines 320–325. Journal §2.2, Equation (3) and strict-enumerator convention, printed p. 599 (PDF p. 6), paper.txt lines 332–341. Journal §5.3, specialization and coefficient interpretation, printed p. 612 (PDF p. 19), paper.txt lines 1031–1042.",
+          "hypotheses": "A common positive cardinality n, two finite partial orders of exactly that size whose undirected Hasse graphs are trees, and equality of the order-n strict principal specializations in the integer polynomial ring.",
+          "reviewer": "site-review-aBumsAwF-4POwYFSJPpR6xu5XfnlXO2EeN-Z0K7EOGk",
+          "scope": "Conjecture 5.2 covers all finite tree posets of equal positive size, using specialization order equal to that size. The dossier concerns the orientation-multiset question at a separate journal locator. Journal §5.4, Question 5.5, printed p. 613 (PDF p. 20), paper.txt lines 1099–1104.",
+          "source_statement": "Aval, Djenabou and McNamara, Quasisymmetric functions distinguishing trees, DOI 10.5802/alco.273. Journal §5.3, Conjecture 5.2, printed p. 612 (PDF p. 19), paper.txt lines 1054–1055. README.md lines 5–9 give the criterion, with attribution at line 13."
+        },
+        "dependencies": "Target.lean line 1 imports Mathlib. The fragment uses PartialOrder, Fintype, SimpleGraph and IsTree, StrictMono, Fin, Finset.univ and Finset.sum, Nat.card, OrderIso and Nonempty. Evidence is based on static inspection.",
+        "domains": "Natural n with 0 < n represents positive integers. P and Q have PartialOrder and Fintype instances. Any finite carrier can be represented on Fin n by transporting its order along a bijection, preserving covers, counts and isomorphism.",
+        "evidence": {
+          "audit_sha256": "eaee03d463f3ad11c09629f38e2d6a22eef1b686a7e4b87312884f9d3393ea55",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c193e452856bf9080bbcae80e4373b722bc10c274b28c40a75e31df68c2dd160"
+        },
+        "nonvacuity": "The n-element chain is an admissible tree poset for every positive n. A linear extension gives a strict map within the palette.",
+        "preparer": "site-publication-253a395d4de16d8cdca975f8e66b0753bbd563ec",
+        "reviewer": "site-review-aBumsAwF-4POwYFSJPpR6xu5XfnlXO2EeN-Z0K7EOGk",
+        "source_sha256": "6dcfd2a5725a3e69b6bd0e409c6773862376b08b89c2d348c4bcffa0a8991838",
+        "target_digest": "6a050889ae9cf74bd9dd129d7d345f77b647c96eff9fe3631017371f8c76165a"
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Aval",
+          "Karimatou Djenabou",
+          "Peter R. W. McNamara"
+        ],
+        "locator": "Section Five, subsection Three, Conjecture Five dot Two, on printed page 612.",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Aval, Karimatou Djenabou, and Peter R. W. McNamara proposed the conjecture and reported verifying it for all tree posets with at most ten elements.",
+        "revision": "253a395d4de16d8cdca975f8e66b0753bbd563ec",
+        "sha256": "6dcfd2a5725a3e69b6bd0e409c6773862376b08b89c2d348c4bcffa0a8991838"
+      },
+      "state": "ready",
+      "target_digest": "6a050889ae9cf74bd9dd129d7d345f77b647c96eff9fe3631017371f8c76165a"
     }
   }
 }
